@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV — Белоусов Никита</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:900px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071029 0%, #071826 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:22px;
+    }
+
+    /* Mobile -> single column */
+    @media (max-width:880px){
+      .wrap{grid-template-columns: 1fr; padding:18px}
+      .sidebar{order:2}
+    }
+
+    /* Left main */
+    .main{
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0));
+      border-radius:12px;
+      min-height:220px;
+    }
+
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:0.2px;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin-top:6px;
+      font-size:14px;
+    }
+
+    .section{
+      margin-top:18px;
+    }
+
+    .about p{
+      margin:8px 0 0 0;
+      color:#dbeafe;
+      line-height:1.45;
+    }
+
+    .skills-list{display:grid;gap:12px}
+    .skill{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .skill .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .bar{
+      height:10px;
+      background:rgba(255,255,255,0.06);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--accent), #7dd3fccc);
+      width:0%;
+      transition: width .8s ease;
+    }
+
+    /* sidebar */
+    .sidebar{
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0));
+      border-radius:12px;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .photo{
+      width:100%;
+      height:150px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#0b1220,#071126);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-weight:600;
+      font-size:18px;
+      letter-spacing:0.4px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .meta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{
+      background:var(--glass);
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .contacts a{
+      display:block;
+      text-decoration:none;
+      color:#dbeafe;
+      font-size:14px;
+      margin-bottom:8px;
+      word-break:break-all;
+    }
+
+    .experience .job{
+      padding:10px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.02);
+      margin-bottom:10px;
+    }
+    .job .title{font-weight:600;margin-bottom:4px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{
+      margin-top:auto;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+   
+
+    /* print friendly */
+    @media print{
+      body{background:white;color:black}
+      .wrap{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="main">
+      <header>
+        <h1>Белоусов Никита, 17</h1>
+        <div class="subtitle">Junior / Middle Web & C++ developer — HTML/CSS • JavaScript • C++</div>
+      </header>
+
+      <section class="section about" aria-labelledby="about">
+        <h2 id="about" style="font-size:16px;margin:0 0 8px 0">Обо мне</h2>
+        <p>
+          Меня зовут Никита. Мне 17 лет. Увлекаюсь веб-разработкой и программированием на C++. Люблю делать чистый, понятный интерфейс и разбираться с логикой в проектах.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="skills">
+        <h2 id="skills" style="font-size:16px;margin:0 0 10px 0">Навыки</h2>
+        <div class="skills-list">
+          <div class="skill">
+            <div class="meta"><span>HTML / CSS</span><span>Высокий</span></div>
+            <div class="bar" aria-hidden="true"><i style="width:92%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="meta"><span>С++</span><span>Средне-высокий</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="meta"><span>JavaScript</span><span>Средний</span></div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="meta"><span>Adobe Photoshop / Illustrator</span><span>Средний</span></div>
+            <div class="bar"><i style="width:55%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience" aria-labelledby="exp">
+        <h2 id="exp" style="font-size:16px;margin:0 0 10px 0">Проекты / опыт</h2>
+
+        <div class="job">
+          <div class="title">Личные проекты — Веб</div>
+          <div class="small">Создавал адаптивные страницы, карточки товаров, простые SPA и анимации на CSS/JS. Использовал Flex и Grid, делал мини-оптимизации.</div>
+        </div>
+
+        <div class="job">
+          <div class="title">Проекты на C++</div>
+          <div class="small">Написал несколько консольных и учебных GUI/SDL программ, реализовывал алгоритмы и структруры данных, сериализацию в файл.</div>
+        </div>
+
+      </section>
+
+      <section class="section" aria-labelledby="education">
+        <h2 id="education" style="font-size:16px;margin:0 0 10px 0">Образование</h2>
+        <div class="small">Самообразование + онлайн-курсы по вебу и C++. Продолжаю изучать современный JS и шаблоны проектирования.</div>
+      </section>
+
+      <footer>
+        <div class="small">Готов к стажировкам и небольшим фриланс-задачам. Могу прислать портфолио проектов по запросу.</div>
+      </footer>
+    </div>
+
+    <aside class="sidebar" aria-labelledby="contact">
+      <div>
+        <div class="chip">Возраст: 17</div>
+        <div class="chip">Готовность: part-time / учеба</div>
+      </div>
+
+      <div class="section contacts" id="contact" aria-label="Контакты">
+        <h3 style="margin:0 0 8px 0;font-size:14px">Контакты</h3>
+        <!-- Замени плейсхолдеры на реальные данные -->
+        <a href="mailto:your-email@example.com">belousovnikita@ukr.net</a>
+        <a href="tel:+380000000000">+38 (095) 456-88-16</a>
+        <a href="https://github.com/your-github" target="_blank" rel="noopener">github.com/JspotedStudio</a>
+      </div>
+
+      <div class="section">
+        <h3 style="margin:0 0 8px 0;font-size:14px">Инструменты</h3>
+        <div class="meta-row">
+          <div class="chip">VS Code</div>
+          <div class="chip">Git</div>
+          <div class="chip">Chrome DevTools</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="margin:0 0 8px 0;font-size:14px">Готовность</h3>
+        <div class="small">Открыт к учебным проектам, стажировкам и небольшим фронтенд-задачам.</div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
